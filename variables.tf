@@ -44,6 +44,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.oracle_exascale_database_storage_vaults : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.oracle_exascale_database_storage_vaults : (
         (length(v.name) >= 1 && length(v.name) <= 255) && (can(regex("^[a-zA-Z_](?:[a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*-?)?$", v.name)))
       )
     ])
@@ -113,6 +121,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
